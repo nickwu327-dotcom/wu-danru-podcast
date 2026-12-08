@@ -4,298 +4,584 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#182e38">
-<title>吳淡如｜人生不能沒故事</title>
+<meta name="theme-color" content="#f5f3ee">
+
+<title>我的 Podcast 專題</title>
+
 <style>
-:root{
- --bg:#f5f3ee;--card:#fff;--ink:#24363b;
- --muted:#858d8d;--gold:#ae8150;--dark:#182e38;
- --line:#eae6df;
+:root {
+  --bg:#f5f3ee;
+  --card:#ffffff;
+  --ink:#28383b;
+  --muted:#89918f;
+  --gold:#ae8150;
+  --line:#eae5dc;
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+
+* {
+  box-sizing:border-box;
 }
-header{
- background:var(--dark);color:white;
- padding:30px 20px 25px;
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Noto Sans TC",sans-serif;
 }
-.wrap{max-width:900px;margin:auto}
-.brand{font-size:25px;font-weight:800}
-.subtitle{font-size:13px;color:#c1d0d0;margin-top:7px}
-main{max-width:900px;margin:auto;padding:20px 15px 170px}
-.search{
- width:100%;padding:15px 16px;border:1px solid var(--line);
- border-radius:13px;font-size:16px;background:white;outline:none;
+
+main {
+  max-width:850px;
+  margin:auto;
+  padding:22px 15px 170px;
 }
-.search:focus{border-color:var(--gold)}
-.section-title{
- font-size:18px;font-weight:800;margin:25px 0 14px;
+
+h2 {
+  font-size:21px;
+  margin:5px 0 18px;
+  font-weight:800;
 }
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
 }
-.series{
- border:1px solid var(--line);border-radius:14px;
- padding:15px;background:white;text-align:left;
- color:var(--ink);cursor:pointer;min-height:115px;
+
+.series {
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px 12px;
+  background:white;
+  color:var(--ink);
+  text-align:left;
+  min-height:112px;
+  cursor:pointer;
 }
-.series.active{border:2px solid var(--gold);background:#fbf7f0}
-.emoji{font-size:27px}
-.series strong{display:block;font-size:14px;margin:8px 0 5px}
-.series small{color:var(--muted)}
-.toolbar{
- display:flex;align-items:center;justify-content:space-between;
- flex-wrap:wrap;gap:10px;margin:28px 0 12px;
+
+.series.active {
+  border:2px solid var(--gold);
+  background:#fbf5ec;
 }
-.toolbar h2{font-size:18px;margin:0}
-select{
- border:1px solid var(--line);border-radius:9px;
- background:white;padding:9px;
+
+.emoji {
+  font-size:27px;
 }
-.episode{
- display:flex;align-items:center;gap:11px;
- background:white;border-radius:13px;padding:13px;
- margin-bottom:9px;border:1px solid var(--line);
+
+.series strong {
+  display:block;
+  font-size:14px;
+  margin:9px 0 5px;
+  line-height:1.5;
 }
-.play{
- width:43px;height:43px;border:0;border-radius:50%;
- background:#f0e5d5;color:#76542f;font-size:17px;flex-shrink:0;
- cursor:pointer;
+
+.series small {
+  color:var(--muted);
+  font-size:12px;
 }
-.info{flex:1;min-width:0}
-.info strong{font-size:14px;line-height:1.5;display:block}
-.info small{font-size:12px;color:var(--muted)}
-.fav{
- border:0;background:transparent;font-size:22px;color:#bbb;
- cursor:pointer;padding:5px;
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:28px 0 14px;
 }
-.fav.saved{color:#b47a44}
-.empty{text-align:center;padding:40px 10px;color:var(--muted)}
-#player{
- position:fixed;bottom:0;left:0;right:0;background:white;
- border-top:1px solid var(--line);padding:12px 15px;
- padding-bottom:calc(12px + env(safe-area-inset-bottom));
- box-shadow:0 -4px 18px #0000000c;z-index:5;
+
+.toolbar h2 {
+  font-size:18px;
+  margin:0;
 }
-.player-inner{max-width:900px;margin:auto}
-#now{font-size:13px;font-weight:700;margin-bottom:8px}
-audio{width:100%;height:40px}
-.player-actions{display:flex;justify-content:space-between;align-items:center}
-.player-actions button{
- border:0;background:transparent;color:var(--gold);
- padding:5px;cursor:pointer;font-size:13px;
+
+select {
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+  padding:9px;
+  font-size:13px;
 }
-.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:20px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.episode {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px;
+  margin-bottom:9px;
+}
+
+.play {
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  border:0;
+  border-radius:50%;
+  background:#f0e5d5;
+  color:#79562e;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.info {
+  flex:1;
+  min-width:0;
+}
+
+.info strong {
+  display:block;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.info small {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.fav {
+  border:0;
+  background:transparent;
+  font-size:23px;
+  color:#bbb;
+  padding:5px;
+  cursor:pointer;
+}
+
+.fav.saved {
+  color:#b47a44;
+}
+
+.empty {
+  text-align:center;
+  padding:40px 10px;
+  color:var(--muted);
+}
+
+.update-area {
+  display:flex;
+  justify-content:flex-end;
+  margin:0 0 18px;
+}
+
+.update-btn {
+  background:#283d43;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.update-btn:disabled {
+  opacity:.5;
+}
+
+#player {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--line);
+  padding:12px 15px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 18px #0000000c;
+  z-index:5;
+}
+
+.player-inner {
+  max-width:850px;
+  margin:auto;
+}
+
+#now {
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+  line-height:1.5;
+}
+
+audio {
+  width:100%;
+  height:40px;
+}
+
+.player-actions {
+  display:flex;
+  justify-content:space-between;
+}
+
+.player-actions button {
+  border:0;
+  background:transparent;
+  color:var(--gold);
+  padding:7px;
+  font-size:13px;
+}
+
+@media(min-width:650px) {
+  .grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>
- <div class="wrap">
-  <div class="brand">📚 故事收藏館</div>
-  <div class="subtitle">吳淡如・人生不能沒故事 Podcast</div>
- </div>
-</header>
-
 <main>
- <input class="search" id="search"
- placeholder="🔍 搜尋系列、集數、節目名稱...">
 
- <div class="section-title">我的八大專題</div>
- <div class="grid" id="series"></div>
+  <h2>我的 Podcast 專題</h2>
 
- <div class="toolbar">
-  <h2 id="listTitle">全部節目</h2>
-  <select id="sort">
-   <option value="new">最新優先</option>
-   <option value="old">最舊優先</option>
-  </select>
- </div>
+  <div class="update-area">
+    <button class="update-btn" id="updateBtn"
+      onclick="loadEpisodes()">
+      ↻ 重新整理集數
+    </button>
+  </div>
 
- <div id="episodes">
-  <div class="empty">正在載入節目資料...</div>
- </div>
+  <div class="grid" id="series"></div>
 
- <div class="note">
-  節目音檔及節目資訊來自官方 RSS。
-  分類依節目標題及說明的關鍵字判斷。
-  尚未分類的集數不會被刪除。
- </div>
+  <div class="toolbar">
+    <h2 id="listTitle">全部節目</h2>
+
+    <select id="sort">
+      <option value="new">最新優先</option>
+      <option value="old">最舊優先</option>
+    </select>
+  </div>
+
+  <div id="episodes">
+    <div class="empty">正在載入節目...</div>
+  </div>
+
 </main>
 
 <div id="player">
- <div class="player-inner">
-  <div id="now">尚未選擇節目</div>
-  <audio id="audio" controls preload="none"></audio>
-  <div class="player-actions">
-   <button id="resume">恢復上次收聽紀錄</button>
-   <button id="stop">停止播放</button>
+  <div class="player-inner">
+
+    <div id="now">尚未選擇節目</div>
+
+    <audio id="audio" controls preload="none"></audio>
+
+    <div class="player-actions">
+      <button id="resume">恢復上次收聽</button>
+      <button id="stop">暫停播放</button>
+    </div>
+
   </div>
- </div>
 </div>
 
 <script>
-const SERIES=[
- {id:"qing",name:"清朝帝王",emoji:"👑"},
- {id:"people",name:"有意思的歷史人物",emoji:"📜"},
- {id:"baiju",name:"學霸詩人白居易",emoji:"🖋️"},
- {id:"history",name:"中國史綱",emoji:"🏯"},
- {id:"liubo",name:"神機妙算劉伯溫",emoji:"🔮"},
- {id:"money",name:"理財故事好好說",emoji:"💰"},
- {id:"quotes",name:"重啟人生的金句",emoji:"💡"},
- {id:"sunzi",name:"孫子兵法與商業策略",emoji:"📖"}
+
+const SERIES = [
+  {id:"qing",name:"清朝帝王",emoji:"👑"},
+  {id:"people",name:"有意思的歷史人物",emoji:"📜"},
+  {id:"baiju",name:"學霸詩人白居易",emoji:"🖋️"},
+  {id:"history",name:"中國史綱",emoji:"🏯"},
+  {id:"liubo",name:"神機妙算劉伯溫",emoji:"🔮"},
+  {id:"money",name:"理財故事好好說",emoji:"💰"},
+  {id:"quotes",name:"重啟人生的金句",emoji:"💡"},
+  {id:"sunzi",name:"孫子兵法與商業策略",emoji:"📖"}
 ];
 
-let episodes=[];
-let selected="all";
-let current=null;
-let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+let episodes = [];
+let selected = "all";
 
-const $=id=>document.getElementById(id);
+let favorites = JSON.parse(
+  localStorage.getItem("favorites") || "[]"
+);
 
-function escapeHTML(s){
- return String(s||"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+let current = null;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(s) {
+  return String(s || "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
 }
 
-function renderSeries(){
- const otherCount=episodes.filter(e=>e.series==="other").length;
+function renderSeries() {
 
- $("series").innerHTML=
- SERIES.map(s=>{
-  const count=episodes.filter(e=>e.series===s.id).length;
-  return `<button class="series ${selected===s.id?'active':''}" data-id="${s.id}">
-   <span class="emoji">${s.emoji}</span>
-   <strong>${s.name}</strong>
-   <small>${count} 集</small>
-  </button>`;
- }).join("")+
- `<button class="series ${selected==="all"?'active':''}" data-id="all">
-  <span class="emoji">🎧</span>
-  <strong>全部節目</strong>
-  <small>${episodes.length} 集</small>
- </button>
- <button class="series ${selected==="other"?'active':''}" data-id="other">
-  <span class="emoji">📂</span>
-  <strong>尚未分類</strong>
-  <small>${otherCount} 集</small>
- </button>`;
+  $("series").innerHTML = SERIES.map(s=>{
 
- document.querySelectorAll(".series").forEach(b=>{
-  b.onclick=()=>{
-   selected=b.dataset.id;
-   renderSeries();
-   renderEpisodes();
-  };
- });
+    const count = episodes.filter(
+      e=>e.series===s.id
+    ).length;
+
+    return `
+      <button class="series ${
+        selected===s.id?"active":""
+      }" data-id="${s.id}">
+
+        <span class="emoji">${s.emoji}</span>
+
+        <strong>${s.name}</strong>
+
+        <small>${count} 集</small>
+
+      </button>
+    `;
+
+  }).join("") + `
+
+    <button class="series ${
+      selected==="all"?"active":""
+    }" data-id="all">
+
+      <span class="emoji">🎧</span>
+
+      <strong>全部節目</strong>
+
+      <small>${episodes.length} 集</small>
+
+    </button>
+
+    <button class="series ${
+      selected==="other"?"active":""
+    }" data-id="other">
+
+      <span class="emoji">📂</span>
+
+      <strong>尚未分類</strong>
+
+      <small>${
+        episodes.filter(e=>e.series==="other").length
+      } 集</small>
+
+    </button>
+  `;
+
+  document.querySelectorAll(".series").forEach(btn=>{
+
+    btn.onclick = ()=>{
+
+      selected = btn.dataset.id;
+
+      renderSeries();
+      renderEpisodes();
+
+    };
+
+  });
+
 }
 
-function renderEpisodes(){
- const q=$("search").value.trim().toLowerCase();
- let list=episodes.filter(e=>{
-  const matchSeries=selected==="all"||e.series===selected;
-  const text=[e.title,e.description,e.number,e.seriesName].join(" ").toLowerCase();
-  return matchSeries&&text.includes(q);
- });
+function renderEpisodes() {
 
- if($("sort").value==="old")list.reverse();
+  let list = episodes.filter(e=>
+    selected==="all" || e.series===selected
+  );
 
- let name=SERIES.find(s=>s.id===selected)?.name;
- if(selected==="all")name="全部節目";
- if(selected==="other")name="尚未分類";
- $("listTitle").textContent=`${name}（${list.length} 集）`;
+  if($("sort").value==="old") {
+    list = [...list].reverse();
+  }
 
- if(!list.length){
-  $("episodes").innerHTML='<div class="empty">沒有找到符合條件的節目</div>';
-  return;
- }
+  const name =
+    SERIES.find(s=>s.id===selected)?.name ||
+    (selected==="other"?"尚未分類":"全部節目");
 
- $("episodes").innerHTML=list.map(e=>`
- <div class="episode">
-  <button class="play" data-guid="${escapeHTML(e.guid)}">▶</button>
-  <div class="info">
-   <strong>${escapeHTML(e.title)}</strong>
-   <small>${escapeHTML(e.date||"")} ${escapeHTML(e.duration||"")}</small>
-  </div>
-  <button class="fav ${favorites.includes(e.guid)?"saved":""}"
-   data-fav="${escapeHTML(e.guid)}">
-   ${favorites.includes(e.guid)?"♥":"♡"}
-  </button>
- </div>`).join("");
+  $("listTitle").textContent =
+    `${name}（${list.length} 集）`;
 
- document.querySelectorAll(".play").forEach(b=>{
-  b.onclick=()=>playEpisode(episodes.find(e=>e.guid===b.dataset.guid));
- });
- document.querySelectorAll(".fav").forEach(b=>{
-  b.onclick=()=>toggleFavorite(b.dataset.fav);
- });
+  if(!list.length) {
+
+    $("episodes").innerHTML =
+      '<div class="empty">目前沒有節目資料</div>';
+
+    return;
+
+  }
+
+  $("episodes").innerHTML = list.map(e=>`
+
+    <div class="episode">
+
+      <button class="play"
+        data-guid="${escapeHTML(e.guid)}">
+        ▶
+      </button>
+
+      <div class="info">
+
+        <strong>${escapeHTML(e.title)}</strong>
+
+        <small>
+          ${escapeHTML(e.date||"")}
+          ${escapeHTML(e.duration||"")}
+        </small>
+
+      </div>
+
+      <button class="fav ${
+        favorites.includes(e.guid)?"saved":""
+      }" data-fav="${escapeHTML(e.guid)}">
+
+        ${favorites.includes(e.guid)?"♥":"♡"}
+
+      </button>
+
+    </div>
+
+  `).join("");
+
+  document.querySelectorAll(".play").forEach(btn=>{
+
+    btn.onclick = ()=>{
+
+      const e = episodes.find(
+        x=>x.guid===btn.dataset.guid
+      );
+
+      playEpisode(e);
+
+    };
+
+  });
+
+  document.querySelectorAll(".fav").forEach(btn=>{
+
+    btn.onclick = ()=>toggleFavorite(btn.dataset.fav);
+
+  });
+
 }
 
-function toggleFavorite(guid){
- if(favorites.includes(guid)){
-  favorites=favorites.filter(x=>x!==guid);
- }else{
-  favorites.push(guid);
- }
- localStorage.setItem("favorites",JSON.stringify(favorites));
- renderEpisodes();
+function toggleFavorite(guid) {
+
+  if(favorites.includes(guid)) {
+
+    favorites = favorites.filter(x=>x!==guid);
+
+  } else {
+
+    favorites.push(guid);
+
+  }
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
+
+  renderEpisodes();
+
 }
 
-function playEpisode(e){
- if(!e||!e.audio)return;
- current=e;
- $("now").textContent="正在播放："+e.title;
- const audio=$("audio");
- if(audio.src!==e.audio)audio.src=e.audio;
- audio.play().catch(()=>{$("now").textContent="請按播放鍵開始："+e.title});
- localStorage.setItem("lastEpisode",e.guid);
+function playEpisode(e) {
+
+  if(!e || !e.audio) return;
+
+  current = e;
+
+  $("now").textContent = "正在播放："+e.title;
+
+  const audio = $("audio");
+
+  if(audio.src!==e.audio) {
+    audio.src=e.audio;
+  }
+
+  audio.play().catch(()=>{
+    $("now").textContent =
+      "請按播放鍵開始："+e.title;
+  });
+
+  localStorage.setItem("lastEpisode",e.guid);
+
 }
 
 $("audio").addEventListener("timeupdate",()=>{
- if(!current)return;
- localStorage.setItem("progress_"+current.guid,$("audio").currentTime);
+
+  if(!current) return;
+
+  localStorage.setItem(
+    "progress_"+current.guid,
+    $("audio").currentTime
+  );
+
 });
 
-$("resume").onclick=()=>{
- const guid=localStorage.getItem("lastEpisode");
- const e=episodes.find(x=>x.guid===guid);
- if(!e)return;
- playEpisode(e);
- const t=Number(localStorage.getItem("progress_"+guid)||0);
- $("audio").currentTime=t;
+$("resume").onclick = ()=>{
+
+  const guid = localStorage.getItem("lastEpisode");
+
+  const e = episodes.find(x=>x.guid===guid);
+
+  if(!e) return;
+
+  playEpisode(e);
+
+  const time = Number(
+    localStorage.getItem("progress_"+guid)||0
+  );
+
+  $("audio").currentTime = time;
+
 };
 
-$("stop").onclick=()=>{
- $("audio").pause();
- $("now").textContent="播放已暫停";
+$("stop").onclick = ()=>{
+
+  $("audio").pause();
+
 };
 
-$("search").addEventListener("input",renderEpisodes);
-$("sort").addEventListener("change",renderEpisodes);
+$("sort").onchange = renderEpisodes;
 
-async function load(){
- try{
-  const r=await fetch("./episodes.json?v="+Date.now());
-  if(!r.ok)throw new Error("資料讀取失敗");
-  episodes=await r.json();
-  renderSeries();
-  renderEpisodes();
-  const last=localStorage.getItem("lastEpisode");
-  const e=episodes.find(x=>x.guid===last);
-  if(e)$("now").textContent="上次收聽："+e.title;
- }catch(err){
-  $("episodes").innerHTML=
-   '<div class="empty">尚未取得資料，請確認 RSS 更新程序已成功執行。</div>';
- }
+async function loadEpisodes() {
+
+  const btn = $("updateBtn");
+
+  btn.disabled = true;
+  btn.textContent = "載入中...";
+
+  try {
+
+    const response = await fetch(
+      "./episodes.json?v="+Date.now(),
+      {cache:"no-store"}
+    );
+
+    if(!response.ok) {
+      throw new Error("無法取得資料");
+    }
+
+    episodes = await response.json();
+
+    renderSeries();
+    renderEpisodes();
+
+    btn.textContent = "✓ 已重新整理";
+
+  } catch(error) {
+
+    btn.textContent = "更新失敗，請重試";
+
+    $("episodes").innerHTML =
+      '<div class="empty">讀取失敗，請稍後再試</div>';
+
+  }
+
+  setTimeout(()=>{
+    btn.disabled = false;
+    btn.textContent = "↻ 重新整理集數";
+  },2000);
+
 }
-load();
+
+loadEpisodes();
+
 </script>
+
 </body>
 </html>
-

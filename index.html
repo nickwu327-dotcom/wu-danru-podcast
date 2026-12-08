@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3ee">
-
 <title>我的 Podcast 專題</title>
-
 <style>
 :root {
   --bg:#f5f3ee;
@@ -17,170 +14,135 @@
   --gold:#ae8150;
   --line:#eae5dc;
 }
-
-* {
-  box-sizing:border-box;
-}
-
+* { box-sizing:border-box; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,
-  "Noto Sans TC",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
 }
-
 main {
   max-width:850px;
   margin:auto;
-  padding:22px 15px 170px;
+  padding:12px 12px 145px;
 }
-
 h2 {
-  font-size:21px;
-  margin:5px 0 18px;
+  font-size:19px;
+  margin:2px 0 10px;
   font-weight:800;
 }
-
 .grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
+  gap:7px;
 }
-
 .series {
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px 12px;
+  border-radius:12px;
+  padding:9px 10px;
   background:white;
   color:var(--ink);
   text-align:left;
-  min-height:112px;
+  min-height:82px;
   cursor:pointer;
 }
-
 .series.active {
   border:2px solid var(--gold);
   background:#fbf5ec;
+  padding:8px 9px;
 }
-
-.emoji {
-  font-size:27px;
-}
-
+.emoji { font-size:22px; }
 .series strong {
   display:block;
-  font-size:14px;
-  margin:9px 0 5px;
-  line-height:1.5;
+  font-size:13px;
+  margin:4px 0 2px;
+  line-height:1.35;
 }
-
 .series small {
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
 }
-
 .toolbar {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  margin:28px 0 14px;
+  margin:17px 0 9px;
 }
-
 .toolbar h2 {
-  font-size:18px;
+  font-size:16px;
   margin:0;
 }
-
 select {
   border:1px solid var(--line);
-  border-radius:9px;
+  border-radius:8px;
   background:white;
-  padding:9px;
-  font-size:13px;
+  padding:7px 8px;
+  font-size:12px;
 }
-
 .episode {
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:9px;
   background:white;
   border:1px solid var(--line);
-  border-radius:13px;
-  padding:13px;
-  margin-bottom:9px;
+  border-radius:11px;
+  padding:9px 10px;
+  margin-bottom:6px;
 }
-
 .play {
-  width:44px;
-  height:44px;
+  width:38px;
+  height:38px;
   flex-shrink:0;
   border:0;
   border-radius:50%;
   background:#f0e5d5;
   color:#79562e;
-  font-size:18px;
+  font-size:16px;
   cursor:pointer;
 }
-
-.info {
-  flex:1;
-  min-width:0;
-}
-
+.info { flex:1; min-width:0; }
 .info strong {
   display:block;
-  font-size:14px;
-  line-height:1.6;
+  font-size:13px;
+  line-height:1.45;
 }
-
 .info small {
   display:block;
-  font-size:12px;
+  font-size:11px;
   color:var(--muted);
-  margin-top:4px;
+  margin-top:2px;
 }
-
 .fav {
   border:0;
   background:transparent;
-  font-size:23px;
+  font-size:21px;
   color:#bbb;
-  padding:5px;
+  padding:3px;
   cursor:pointer;
 }
-
-.fav.saved {
-  color:#b47a44;
-}
-
+.fav.saved { color:#b47a44; }
 .empty {
   text-align:center;
-  padding:40px 10px;
+  padding:25px 10px;
   color:var(--muted);
+  font-size:13px;
 }
-
 .update-area {
   display:flex;
   justify-content:flex-end;
-  margin:0 0 18px;
+  margin:0 0 10px;
 }
-
 .update-btn {
   background:#283d43;
   color:white;
   border:0;
-  border-radius:10px;
-  padding:10px 16px;
-  font-size:13px;
+  border-radius:9px;
+  padding:8px 12px;
+  font-size:12px;
   cursor:pointer;
 }
-
-.update-btn:disabled {
-  opacity:.5;
-}
-
+.update-btn:disabled { opacity:.5; }
 #player {
   position:fixed;
   bottom:0;
@@ -188,97 +150,65 @@ select {
   right:0;
   background:white;
   border-top:1px solid var(--line);
-  padding:12px 15px;
-  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  padding:8px 12px;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
   box-shadow:0 -4px 18px #0000000c;
   z-index:5;
 }
-
-.player-inner {
-  max-width:850px;
-  margin:auto;
-}
-
+.player-inner { max-width:850px; margin:auto; }
 #now {
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
-  margin-bottom:8px;
-  line-height:1.5;
+  margin-bottom:4px;
+  line-height:1.4;
 }
-
-audio {
-  width:100%;
-  height:40px;
-}
-
+audio { width:100%; height:34px; }
 .player-actions {
   display:flex;
   justify-content:space-between;
 }
-
 .player-actions button {
   border:0;
   background:transparent;
   color:var(--gold);
-  padding:7px;
-  font-size:13px;
+  padding:4px 6px;
+  font-size:12px;
 }
-
 @media(min-width:650px) {
-  .grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
+  main { padding-top:16px; }
+  .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 </style>
 </head>
-
 <body>
-
 <main>
-
   <h2>我的 Podcast 專題</h2>
-
   <div class="update-area">
-    <button class="update-btn" id="updateBtn"
-      onclick="loadEpisodes()">
-      ↻ 重新整理集數
-    </button>
+    <button class="update-btn" id="updateBtn" onclick="loadEpisodes()">↻ 重新整理集數</button>
   </div>
-
   <div class="grid" id="series"></div>
-
   <div class="toolbar">
     <h2 id="listTitle">全部節目</h2>
-
     <select id="sort">
       <option value="new">最新優先</option>
       <option value="old">最舊優先</option>
     </select>
   </div>
-
   <div id="episodes">
     <div class="empty">正在載入節目...</div>
   </div>
-
 </main>
-
 <div id="player">
   <div class="player-inner">
-
     <div id="now">尚未選擇節目</div>
-
     <audio id="audio" controls preload="none"></audio>
-
     <div class="player-actions">
       <button id="resume">恢復上次收聽</button>
       <button id="stop">暫停播放</button>
     </div>
-
   </div>
 </div>
-
 <script>
-
 const SERIES = [
   {id:"qing",name:"清朝帝王",emoji:"👑"},
   {id:"people",name:"有意思的歷史人物",emoji:"📜"},
@@ -289,299 +219,130 @@ const SERIES = [
   {id:"quotes",name:"重啟人生的金句",emoji:"💡"},
   {id:"sunzi",name:"孫子兵法與商業策略",emoji:"📖"}
 ];
-
 let episodes = [];
 let selected = "all";
-
-let favorites = JSON.parse(
-  localStorage.getItem("favorites") || "[]"
-);
-
+let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
 let current = null;
-
 const $ = id => document.getElementById(id);
-
 function escapeHTML(s) {
   return String(s || "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
-
 function renderSeries() {
-
   $("series").innerHTML = SERIES.map(s=>{
-
-    const count = episodes.filter(
-      e=>e.series===s.id
-    ).length;
-
+    const count = episodes.filter(e=>e.series===s.id).length;
     return `
-      <button class="series ${
-        selected===s.id?"active":""
-      }" data-id="${s.id}">
-
+      <button class="series ${selected===s.id?"active":""}" data-id="${s.id}">
         <span class="emoji">${s.emoji}</span>
-
         <strong>${s.name}</strong>
-
         <small>${count} 集</small>
-
       </button>
     `;
-
   }).join("") + `
-
-    <button class="series ${
-      selected==="all"?"active":""
-    }" data-id="all">
-
+    <button class="series ${selected==="all"?"active":""}" data-id="all">
       <span class="emoji">🎧</span>
-
       <strong>全部節目</strong>
-
       <small>${episodes.length} 集</small>
-
     </button>
-
-    <button class="series ${
-      selected==="other"?"active":""
-    }" data-id="other">
-
+    <button class="series ${selected==="other"?"active":""}" data-id="other">
       <span class="emoji">📂</span>
-
       <strong>尚未分類</strong>
-
-      <small>${
-        episodes.filter(e=>e.series==="other").length
-      } 集</small>
-
+      <small>${episodes.filter(e=>e.series==="other").length} 集</small>
     </button>
   `;
-
   document.querySelectorAll(".series").forEach(btn=>{
-
     btn.onclick = ()=>{
-
       selected = btn.dataset.id;
-
       renderSeries();
       renderEpisodes();
-
     };
-
   });
-
 }
-
 function renderEpisodes() {
-
-  let list = episodes.filter(e=>
-    selected==="all" || e.series===selected
-  );
-
-  if($("sort").value==="old") {
-    list = [...list].reverse();
-  }
-
-  const name =
-    SERIES.find(s=>s.id===selected)?.name ||
+  let list = episodes.filter(e=>selected==="all" || e.series===selected);
+  if($("sort").value==="old") list = [...list].reverse();
+  const name = SERIES.find(s=>s.id===selected)?.name ||
     (selected==="other"?"尚未分類":"全部節目");
-
-  $("listTitle").textContent =
-    `${name}（${list.length} 集）`;
-
+  $("listTitle").textContent = `${name}（${list.length} 集）`;
   if(!list.length) {
-
-    $("episodes").innerHTML =
-      '<div class="empty">目前沒有節目資料</div>';
-
+    $("episodes").innerHTML = '<div class="empty">目前沒有節目資料</div>';
     return;
-
   }
-
   $("episodes").innerHTML = list.map(e=>`
-
     <div class="episode">
-
-      <button class="play"
-        data-guid="${escapeHTML(e.guid)}">
-        ▶
-      </button>
-
+      <button class="play" data-guid="${escapeHTML(e.guid)}">▶</button>
       <div class="info">
-
         <strong>${escapeHTML(e.title)}</strong>
-
-        <small>
-          ${escapeHTML(e.date||"")}
-          ${escapeHTML(e.duration||"")}
-        </small>
-
+        <small>${escapeHTML(e.date||"")} ${escapeHTML(e.duration||"")}</small>
       </div>
-
-      <button class="fav ${
-        favorites.includes(e.guid)?"saved":""
-      }" data-fav="${escapeHTML(e.guid)}">
-
+      <button class="fav ${favorites.includes(e.guid)?"saved":""}" data-fav="${escapeHTML(e.guid)}">
         ${favorites.includes(e.guid)?"♥":"♡"}
-
       </button>
-
     </div>
-
   `).join("");
-
   document.querySelectorAll(".play").forEach(btn=>{
-
     btn.onclick = ()=>{
-
-      const e = episodes.find(
-        x=>x.guid===btn.dataset.guid
-      );
-
+      const e = episodes.find(x=>x.guid===btn.dataset.guid);
       playEpisode(e);
-
     };
-
   });
-
   document.querySelectorAll(".fav").forEach(btn=>{
-
     btn.onclick = ()=>toggleFavorite(btn.dataset.fav);
-
   });
-
 }
-
 function toggleFavorite(guid) {
-
-  if(favorites.includes(guid)) {
-
-    favorites = favorites.filter(x=>x!==guid);
-
-  } else {
-
-    favorites.push(guid);
-
-  }
-
-  localStorage.setItem(
-    "favorites",
-    JSON.stringify(favorites)
-  );
-
+  if(favorites.includes(guid)) favorites = favorites.filter(x=>x!==guid);
+  else favorites.push(guid);
+  localStorage.setItem("favorites",JSON.stringify(favorites));
   renderEpisodes();
-
 }
-
 function playEpisode(e) {
-
   if(!e || !e.audio) return;
-
   current = e;
-
   $("now").textContent = "正在播放："+e.title;
-
   const audio = $("audio");
-
-  if(audio.src!==e.audio) {
-    audio.src=e.audio;
-  }
-
+  if(audio.src!==e.audio) audio.src=e.audio;
   audio.play().catch(()=>{
-    $("now").textContent =
-      "請按播放鍵開始："+e.title;
+    $("now").textContent = "請按播放鍵開始："+e.title;
   });
-
   localStorage.setItem("lastEpisode",e.guid);
-
 }
-
 $("audio").addEventListener("timeupdate",()=>{
-
   if(!current) return;
-
-  localStorage.setItem(
-    "progress_"+current.guid,
-    $("audio").currentTime
-  );
-
+  localStorage.setItem("progress_"+current.guid,$("audio").currentTime);
 });
-
 $("resume").onclick = ()=>{
-
   const guid = localStorage.getItem("lastEpisode");
-
   const e = episodes.find(x=>x.guid===guid);
-
   if(!e) return;
-
   playEpisode(e);
-
-  const time = Number(
-    localStorage.getItem("progress_"+guid)||0
-  );
-
+  const time = Number(localStorage.getItem("progress_"+guid)||0);
   $("audio").currentTime = time;
-
 };
-
-$("stop").onclick = ()=>{
-
-  $("audio").pause();
-
-};
-
+$("stop").onclick = ()=>{$("audio").pause();};
 $("sort").onchange = renderEpisodes;
-
 async function loadEpisodes() {
-
   const btn = $("updateBtn");
-
   btn.disabled = true;
   btn.textContent = "載入中...";
-
   try {
-
-    const response = await fetch(
-      "./episodes.json?v="+Date.now(),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok) {
-      throw new Error("無法取得資料");
-    }
-
+    const response = await fetch("./episodes.json?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("無法取得資料");
     episodes = await response.json();
-
     renderSeries();
     renderEpisodes();
-
     btn.textContent = "✓ 已重新整理";
-
   } catch(error) {
-
     btn.textContent = "更新失敗，請重試";
-
-    $("episodes").innerHTML =
-      '<div class="empty">讀取失敗，請稍後再試</div>';
-
+    $("episodes").innerHTML = '<div class="empty">讀取失敗，請稍後再試</div>';
   }
-
   setTimeout(()=>{
     btn.disabled = false;
     btn.textContent = "↻ 重新整理集數";
   },2000);
-
 }
-
 loadEpisodes();
-
 </script>
-
 </body>
 </html>
